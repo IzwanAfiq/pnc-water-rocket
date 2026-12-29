@@ -6,7 +6,11 @@ import { countVisitor } from './visitors.js';
 
 const $ = s => document.querySelector(s);
 const ui = $('#ui'), hud = $('#hud');
-const world = new World($('#c'));
+let world;
+try { world = new World($('#c')); } catch (e) {
+  document.body.innerHTML = '<p style="margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 sans-serif;color:#fff">This game needs 3D graphics (WebGL), which this browser has not turned on.<br>Try Chrome or Safari on a phone or computer.</p>';
+  throw e;
+}
 const logo = new Image(); logo.src = window.PNC_LOGO;
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const clone = o => JSON.parse(JSON.stringify(o));
